@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bmi50a5kevtm3"]
+
+[ext_resource type="Script" uid="uid://bc3myyp27oacl" path="res://scripts/drum_pivot.gd" id="1_de80g"]
+[ext_resource type="PackedScene" uid="uid://ygsijnpe4g5b" path="res://scenes/lock/digit_pivot.tscn" id="1_odxtq"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qebma"]
+top_radius = 0.8
+bottom_radius = 0.8
+height = 0.5
+radial_segments = 10
+
+[node name="Wheel" type="Node3D" unique_id=1571235826]
+
+[node name="DrumPivot" type="Node3D" parent="." unique_id=1778314586]
+script = ExtResource("1_de80g")
+
+[node name="Drum" type="MeshInstance3D" parent="DrumPivot" unique_id=1161001629]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_qebma")
+
+[node name="Digit0" parent="DrumPivot" unique_id=416852964 instance=ExtResource("1_odxtq")]
+
+[node name="Digit1" parent="DrumPivot" unique_id=808041450 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, 0.80901694, 0.5877853, 0, -0.5877853, 0.80901694, 0, 0, 0)
+digit_value = 1
+
+[node name="Digit2" parent="DrumPivot" unique_id=1525285395 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, 0.95105654, 0, -0.95105654, 0.30901697, 0, 0, 0)
+digit_value = 2
+
+[node name="Digit3" parent="DrumPivot" unique_id=551152873 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, -0.30901703, 0.9510565, 0, -0.9510565, -0.30901703, 0, 0, 0)
+digit_value = 3
+
+[node name="Digit4" parent="DrumPivot" unique_id=1504835737 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, -0.809017, 0.5877851, 0, -0.5877851, -0.809017, 0, 0, 0)
+digit_value = 4
+
+[node name="Digit5" parent="DrumPivot" unique_id=918085765 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, 0, 0)
+digit_value = 5
+
+[node name="Digit6" parent="DrumPivot" unique_id=440853443 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, -0.809017, -0.5877851, 0, 0.5877851, -0.809017, 0, 0, 0)
+digit_value = 6
+
+[node name="Digit7" parent="DrumPivot" unique_id=181503270 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, -0.309017, -0.9510564, 0, 0.9510564, -0.309017, 0, 0, 0)
+digit_value = 7
+
+[node name="Digit8" parent="DrumPivot" unique_id=799762503 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, 0.30901694, -0.9510564, 0, 0.9510564, 0.30901694, 0, 0, 0)
+digit_value = 8
+
+[node name="Digit9" parent="DrumPivot" unique_id=2096227624 instance=ExtResource("1_odxtq")]
+transform = Transform3D(1, 0, 0, 0, 0.8090169, -0.5877852, 0, 0.5877852, 0.8090169, 0, 0, 0)
+digit_value = 9

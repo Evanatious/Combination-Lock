@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ygsijnpe4g5b"]
+
+[ext_resource type="Script" uid="uid://vc3dqxu7ac6l" path="res://scripts/digit_pivot.gd" id="1_tttkd"]
+
+[node name="DigitPivot" type="Node3D" unique_id=416852964]
+script = ExtResource("1_tttkd")
+
+[node name="Digit" type="Label3D" parent="." unique_id=148020754]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0.761, 0)
+text = "0"
+font_size = 64
