@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsv4l8m8koqtv"]
 
 [ext_resource type="Script" uid="uid://bqxvs6hivm2qd" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bvcyge0n6wn8m" path="res://scenes/ui/pause_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dm2t1loe5uoh2" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bmi50a5kevtm3" path="res://scenes/lock/wheel.tscn" id="3_sugp2"]
 
@@ -19,10 +20,13 @@ size = Vector3(10, 0.2, 10)
 [node name="Main" type="Node3D" unique_id=149793834]
 script = ExtResource("1_o5qli")
 
+[node name="PauseMenu" parent="." unique_id=1263211062 instance=ExtResource("2_jyhfs")]
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1322099953]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1747521475 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4)
 
 [node name="Room" type="Node3D" parent="." unique_id=1879136187]
 
@@ -83,4 +87,4 @@ shape = SubResource("BoxShape3D_wj7t2")
 [node name="Lock" type="Node3D" parent="." unique_id=120366661]
 
 [node name="Wheel1" parent="Lock" unique_id=1571235826 instance=ExtResource("3_sugp2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)

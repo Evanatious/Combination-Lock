@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ygsijnpe4g5b" path="res://scenes/lock/digit_pivot.tscn" id="1_odxtq"]
 [ext_resource type="Script" uid="uid://0b20rdnj84i" path="res://scripts/wheel.gd" id="1_usv1a"]
 [ext_resource type="Shader" uid="uid://cmojdl4ptdg37" path="res://scenes/lock/wheel.gdshader" id="3_qegpl"]
+[ext_resource type="AudioStream" uid="uid://crxrge7dt2yc7" path="res://assets/audio/WheelTurning.wav" id="5_g1vtu"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_qebma"]
 top_radius = 0.8
@@ -31,6 +32,7 @@ script = ExtResource("1_usv1a")
 interaction_distance = 2.4
 
 [node name="DrumPivot" type="AnimatableBody3D" parent="." unique_id=941520724]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_de80g")
 
 [node name="Drum" type="MeshInstance3D" parent="DrumPivot" unique_id=1161001629]
@@ -91,3 +93,7 @@ collision_layer = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=30588095]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_qebma")
+
+[node name="RotationSound" type="AudioStreamPlayer3D" parent="." unique_id=994134203]
+stream = ExtResource("5_g1vtu")
+max_distance = 9.8
