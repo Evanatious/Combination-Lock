@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bvcyge0n6wn8m" path="res://scenes/ui/pause_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dm2t1loe5uoh2" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bmi50a5kevtm3" path="res://scenes/lock/wheel.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cdlo4qta3xn2g" path="res://scenes/podium.tscn" id="4_tbgi4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wj7t2"]
 size = Vector3(10, 4, 0.2)
@@ -44,6 +45,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor" unique_id=1772642794]
 mesh = SubResource("BoxMesh_qebma")
+
+[node name="Podium" parent="Room/Floor/MeshInstance3D" unique_id=396277690 instance=ExtResource("4_tbgi4")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor" unique_id=1062873435]
 shape = SubResource("BoxShape3D_qebma")
@@ -88,3 +91,5 @@ shape = SubResource("BoxShape3D_wj7t2")
 
 [node name="Wheel1" parent="Lock" unique_id=1571235826 instance=ExtResource("3_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)
+
+[node name="Podium" parent="." unique_id=477498434 instance=ExtResource("4_tbgi4")]

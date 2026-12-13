@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bc3myyp27oacl" path="res://scripts/drum_pivot.gd" id="1_de80g"]
 [ext_resource type="PackedScene" uid="uid://ygsijnpe4g5b" path="res://scenes/lock/digit_pivot.tscn" id="1_odxtq"]
 [ext_resource type="Script" uid="uid://0b20rdnj84i" path="res://scripts/wheel.gd" id="1_usv1a"]
-[ext_resource type="Shader" uid="uid://cmojdl4ptdg37" path="res://scenes/lock/wheel.gdshader" id="3_qegpl"]
+[ext_resource type="Shader" uid="uid://cmojdl4ptdg37" path="res://assets/shaders/wheel.gdshader" id="3_qegpl"]
 [ext_resource type="AudioStream" uid="uid://crxrge7dt2yc7" path="res://assets/audio/WheelTurning.wav" id="5_g1vtu"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_qebma"]
