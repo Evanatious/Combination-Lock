@@ -181,11 +181,4 @@ func finish_effect() -> void:
     effect_finished.emit()
 
 func _input(event: InputEvent) -> void:
-    if event.is_action_pressed("ui_accept"):
-        start_suspense_effect(5.0)
-
-    if event.is_action_pressed("ui_cancel"):
-        start_result_effect(true)
-
-    if event.is_action_pressed("ui_down"):
-        start_result_effect(false)
+    return

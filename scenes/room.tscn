@@ -22,7 +22,13 @@ size = Vector3(10, 0.2, 10)
 [node name="Lock" type="Node3D" parent="." unique_id=1110443175]
 
 [node name="Wheel1" parent="Lock" unique_id=1571235826 instance=ExtResource("2_ffxv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.6, -5)
+
+[node name="Wheel2" parent="Lock" unique_id=78472442 instance=ExtResource("2_ffxv4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)
+
+[node name="Wheel3" parent="Lock" unique_id=1519594796 instance=ExtResource("2_ffxv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.6, -5)
 
 [node name="Walls" type="Node3D" parent="." unique_id=1535483756]
 
