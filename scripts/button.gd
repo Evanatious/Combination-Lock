@@ -15,6 +15,13 @@ var is_highlighted := false
 var can_press := true
 
 var original_position: Vector3
+var interaction_enabled := true
+
+func set_interaction_enabled(enabled: bool) -> void:
+	interaction_enabled = enabled
+
+	if not enabled:
+		set_highlighted(false)
 
 
 func _ready() -> void:
@@ -30,10 +37,12 @@ func handle_interaction_input(event: InputEvent) -> void:
 
 func set_highlighted(highlighted: bool) -> void:
 	is_highlighted = highlighted
-	outline.visible = is_highlighted
+	outline.visible = is_highlighted and interaction_enabled
 
 
 func press() -> void:
+	if not interaction_enabled:
+		return
 	if is_animating or not can_press:
 		return
 
@@ -46,8 +55,6 @@ func press() -> void:
 
 	await get_tree().create_timer(PRESS_COOLDOWN).timeout
 	can_press = true
-
-	# Animation will go here.
 	
 
 func _animate_press() -> void:

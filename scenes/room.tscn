@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://2jiadusmu17h"]
+
+[ext_resource type="PackedScene" uid="uid://cdlo4qta3xn2g" path="res://scenes/podium.tscn" id="1_36trf"]
+[ext_resource type="PackedScene" uid="uid://bmi50a5kevtm3" path="res://scenes/lock/wheel.tscn" id="2_ffxv4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wj7t2"]
+size = Vector3(10, 4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wj7t2"]
+size = Vector3(10, 4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qebma"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qebma"]
+size = Vector3(10, 0.2, 10)
+
+[node name="Room" type="Node3D" unique_id=40502131]
+
+[node name="Podium" parent="." unique_id=396277690 instance=ExtResource("1_36trf")]
+
+[node name="Lock" type="Node3D" parent="." unique_id=1110443175]
+
+[node name="Wheel1" parent="Lock" unique_id=1571235826 instance=ExtResource("2_ffxv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)
+
+[node name="Walls" type="Node3D" parent="." unique_id=1535483756]
+
+[node name="RightWall" type="StaticBody3D" parent="Walls" unique_id=2014037502]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/RightWall" unique_id=895943539]
+mesh = SubResource("BoxMesh_wj7t2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/RightWall" unique_id=491889389]
+shape = SubResource("BoxShape3D_wj7t2")
+
+[node name="Floor" type="StaticBody3D" parent="Walls" unique_id=1512060333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Floor" unique_id=2005119404]
+mesh = SubResource("BoxMesh_qebma")
+
+[node name="Podium" parent="Walls/Floor/MeshInstance3D" unique_id=1992282388 instance=ExtResource("1_36trf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Floor" unique_id=16276150]
+shape = SubResource("BoxShape3D_qebma")
+
+[node name="Ceiling" type="StaticBody3D" parent="Walls" unique_id=349986700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Ceiling" unique_id=435215044]
+mesh = SubResource("BoxMesh_qebma")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Ceiling" unique_id=847164403]
+shape = SubResource("BoxShape3D_qebma")
+
+[node name="BackWall" type="StaticBody3D" parent="Walls" unique_id=3739357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/BackWall" unique_id=1962591072]
+mesh = SubResource("BoxMesh_wj7t2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/BackWall" unique_id=669346704]
+shape = SubResource("BoxShape3D_wj7t2")
+
+[node name="FrontWall" type="StaticBody3D" parent="Walls" unique_id=1132433737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/FrontWall" unique_id=1239505333]
+mesh = SubResource("BoxMesh_wj7t2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/FrontWall" unique_id=76079208]
+shape = SubResource("BoxShape3D_wj7t2")
+
+[node name="LeftWall" type="StaticBody3D" parent="Walls" unique_id=708209347]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/LeftWall" unique_id=1547984881]
+mesh = SubResource("BoxMesh_wj7t2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/LeftWall" unique_id=1175255507]
+shape = SubResource("BoxShape3D_wj7t2")
+
+[node name="Lights" type="Node3D" parent="." unique_id=528183861]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1103559764]
+transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.7071068, 0.5, -0.61237246, 0.61237246, 0, 0, 0)
+
+[node name="EffectLight1" type="OmniLight3D" parent="Lights" unique_id=1373009236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.5, -3)
+light_energy = 3.0
+omni_range = 10.0
+
+[node name="EffectLight2" type="OmniLight3D" parent="Lights" unique_id=510302206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.5, -3)
+light_energy = 3.0
+omni_range = 10.0
+
+[node name="EffectLight3" type="OmniLight3D" parent="Lights" unique_id=1246844746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+light_energy = 3.0
+omni_range = 10.0

@@ -35,6 +35,7 @@ radius = 0.24
 
 [node name="Button" type="Node3D" unique_id=570664245]
 script = ExtResource("1_rhj8v")
+interaction_distance = 1.6
 
 [node name="ButtonBody" type="AnimatableBody3D" parent="." unique_id=1993245412]
 

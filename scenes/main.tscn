@@ -3,93 +3,25 @@
 [ext_resource type="Script" uid="uid://bqxvs6hivm2qd" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://bvcyge0n6wn8m" path="res://scenes/ui/pause_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dm2t1loe5uoh2" path="res://scenes/player.tscn" id="2_sugp2"]
-[ext_resource type="PackedScene" uid="uid://bmi50a5kevtm3" path="res://scenes/lock/wheel.tscn" id="3_sugp2"]
-[ext_resource type="PackedScene" uid="uid://cdlo4qta3xn2g" path="res://scenes/podium.tscn" id="4_tbgi4"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_wj7t2"]
-size = Vector3(10, 4, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wj7t2"]
-size = Vector3(10, 4, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_qebma"]
-size = Vector3(10, 0.2, 10)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qebma"]
-size = Vector3(10, 0.2, 10)
+[ext_resource type="PackedScene" uid="uid://2jiadusmu17h" path="res://scenes/room.tscn" id="4_tefeu"]
+[ext_resource type="Script" uid="uid://dmwfu1l17f4s8" path="res://scripts/room_effects.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://t6n3lvdvktv0" path="res://scripts/game_manager.gd" id="6_tefeu"]
 
 [node name="Main" type="Node3D" unique_id=149793834]
 script = ExtResource("1_o5qli")
 
 [node name="PauseMenu" parent="." unique_id=1263211062 instance=ExtResource("2_jyhfs")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1322099953]
-transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
-
 [node name="Player" parent="." unique_id=1747521475 instance=ExtResource("2_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.4)
 
-[node name="Room" type="Node3D" parent="." unique_id=1879136187]
+[node name="Room" parent="." unique_id=40502131 instance=ExtResource("4_tefeu")]
 
-[node name="RightWall" type="StaticBody3D" parent="Room" unique_id=1349094797]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 2, 0)
+[node name="RoomEffects" type="Node" parent="." unique_id=1869216041]
+script = ExtResource("5_tbgi4")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/RightWall" unique_id=286304965]
-mesh = SubResource("BoxMesh_wj7t2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/RightWall" unique_id=2047404286]
-shape = SubResource("BoxShape3D_wj7t2")
-
-[node name="Floor" type="StaticBody3D" parent="Room" unique_id=990046411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor" unique_id=1772642794]
-mesh = SubResource("BoxMesh_qebma")
-
-[node name="Podium" parent="Room/Floor/MeshInstance3D" unique_id=396277690 instance=ExtResource("4_tbgi4")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor" unique_id=1062873435]
-shape = SubResource("BoxShape3D_qebma")
-
-[node name="Ceiling" type="StaticBody3D" parent="Room" unique_id=1186193218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Ceiling" unique_id=2105554328]
-mesh = SubResource("BoxMesh_qebma")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Ceiling" unique_id=1062533961]
-shape = SubResource("BoxShape3D_qebma")
-
-[node name="BackWall" type="StaticBody3D" parent="Room" unique_id=887029702]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/BackWall" unique_id=440711301]
-mesh = SubResource("BoxMesh_wj7t2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/BackWall" unique_id=149940904]
-shape = SubResource("BoxShape3D_wj7t2")
-
-[node name="FrontWall" type="StaticBody3D" parent="Room" unique_id=541640630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/FrontWall" unique_id=1641342949]
-mesh = SubResource("BoxMesh_wj7t2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/FrontWall" unique_id=439742476]
-shape = SubResource("BoxShape3D_wj7t2")
-
-[node name="LeftWall" type="StaticBody3D" parent="Room" unique_id=1230034481]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 2, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/LeftWall" unique_id=1800129731]
-mesh = SubResource("BoxMesh_wj7t2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/LeftWall" unique_id=1793228952]
-shape = SubResource("BoxShape3D_wj7t2")
-
-[node name="Lock" type="Node3D" parent="." unique_id=120366661]
-
-[node name="Wheel1" parent="Lock" unique_id=1571235826 instance=ExtResource("3_sugp2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)
-
-[node name="Podium" parent="." unique_id=477498434 instance=ExtResource("4_tbgi4")]
+[node name="GameManager" type="Node" parent="." unique_id=280031201]
+script = ExtResource("6_tefeu")
+room_effects_path = NodePath("../RoomEffects")
+button_path = NodePath("../Room/Podium/Button")
+wheel_paths = Array[NodePath]([NodePath("../Room/Lock/Wheel1")])
